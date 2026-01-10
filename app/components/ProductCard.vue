@@ -1,11 +1,19 @@
 <script setup lang="ts">
+import { useToast } from "vue-toastification";
 const { addToCart } = useCart();
+const toast = useToast();
+
 defineProps({
   product: {
     type: Object as PropType<Product>,
     required: true,
   },
 });
+
+const handleAddToCart = (product: Product) => {
+  addToCart(product);
+  toast.success(`${product.title} added to cart!`);
+};
 </script>
 
 <template>
@@ -39,7 +47,7 @@ defineProps({
               }}</span>
             </div>
             <div class="product-card__actions">
-              <button class="product-card__actions--add-to-cart">
+              <button @click="handleAddToCart(product)" class="btn btn--alt">
                 Add to cart
               </button>
               <button class="product-card__actions--view-details">

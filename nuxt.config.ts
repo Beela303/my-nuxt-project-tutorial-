@@ -2,6 +2,10 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ["~/assets/css/main.css"],
+  css: [
+    "~/assets/css/main.css",
+    "vue-toastification/dist/index.css"
+  ],
+  build: { transpile: ["vue-toastification"] },
   modules: ["@nuxtjs/tailwindcss"],
 })
